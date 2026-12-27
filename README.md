@@ -14,3 +14,7 @@ Textes : `index.html`. Couleurs : début de `assets/css/style.css`.
 ## À vérifier avant diffusion
 - Droit d’utiliser la photo du chariot (image d’un produit commercial).
 - Cohérence avec le dossier PDF (20 à 25 portables, 25 souris).
+
+## Langues
+Français par défaut, anglais et arabe par les boutons (liens directs : `?lang=en`, `?lang=ar`).
+Si vous modifiez un texte français dans `index.html`, modifiez la même phrase dans `assets/js/i18n.js`, sinon sa traduction ne s’affichera plus.

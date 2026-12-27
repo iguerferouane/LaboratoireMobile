@@ -15,8 +15,8 @@ p{margin-bottom:1rem;max-width:68ch}
 .rows{display:block}.rows li{display:grid;grid-template-columns:1fr 2fr;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #ccc}.rows h3{font-size:1.5rem;color:var(--bleu)}
 .steps{counter-reset:n}.steps li::before{counter-increment:n;content:"0" counter(n);font:800 2.4rem var(--t);color:var(--terre)}
 nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 4%;color:#fff;transition:background .2s}
-nav.on{background:var(--nuit)}nav a{color:inherit;text-decoration:none;font-size:.92rem}nav div{display:flex;gap:1.2rem;align-items:center}nav a.on{text-decoration:underline 2px var(--terre);text-underline-offset:6px}
-nav .logo{font-weight:800}nav button{display:none}
+nav.on{background:var(--nuit)}nav a{color:inherit;text-decoration:none;font-size:.92rem}nav .menu{display:flex;gap:1.2rem;align-items:center}nav a.on{text-decoration:underline 2px var(--terre);text-underline-offset:6px}
+nav .logo{font-weight:800}nav .burger{display:none}
 .btn{display:inline-block;background:#96583A;color:#fff;padding:.75rem 1.3rem;border-radius:4px;font-weight:600;text-decoration:none;margin:.3rem 0;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px);background:#7d472d}
 .btn.alt{background:#fff;color:var(--nuit)}.btn.line{background:none;border:2px solid var(--bleu);color:var(--bleu)}
 :focus-visible{outline:3px solid var(--terre);outline-offset:3px}
@@ -29,18 +29,40 @@ nav .logo{font-weight:800}nav button{display:none}
 .band{position:relative;color:#fff}.band img{height:75vh}.band figcaption{position:absolute;inset:auto 0 0;padding-bottom:3rem;font-size:clamp(1.4rem,3vw,2.4rem);font-weight:800}
 .band::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#162B43dd)}.band figcaption{z-index:1}
 .dark,footer{background:var(--nuit);color:#fff}.dark h2{color:#fff;font-size:clamp(2.2rem,5vw,4rem)}
-footer{padding:4rem 0;border-top:6px solid var(--vert)}footer a{color:#fff;margin-right:1rem}footer .q{color:#fff}
+footer{padding:4rem 0;border-top:6px solid var(--vert)}footer a{color:#fff;margin-inline-end:1rem}footer .q{color:#fff}
 .js section .w{opacity:0;transform:translateY(16px);transition:.6s}.js section .w.vu{opacity:1;transform:none}
-@media(max-width:1040px){nav button{display:block;background:var(--nuit);color:#fff;border:1px solid #fff8;padding:.5rem 1rem;border-radius:4px}nav div{display:none;position:absolute;inset:100% 0 auto;background:var(--nuit);flex-direction:column;padding:1.5rem}nav div.open{display:flex}}
+@media(max-width:1240px){nav .burger{display:block;background:var(--nuit);color:#fff;border:1px solid #fff8;padding:.5rem 1rem;border-radius:4px}nav .menu{display:none;position:absolute;inset:100% 0 auto;background:var(--nuit);flex-direction:column;padding:1.5rem}nav .menu.open{display:flex}}
 @media(max-width:760px){.two,.two.rev,.rows li{grid-template-columns:1fr}.band img{height:65vh}nav .logo{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js section .w{opacity:1;transform:none}}
 /* Ajustements tactiles et petits écrans */
 h2,h3,p,li{overflow-wrap:break-word}
-@media(max-width:1040px){
-nav .logo,nav button{display:inline-flex;align-items:center;min-height:44px}
-nav div{align-items:stretch;gap:0;padding:.5rem 4% 1rem;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}
-nav div a{display:flex;align-items:center;min-height:48px;flex-shrink:0}
-nav div .btn{justify-content:center}
+@media(max-width:1240px){
+nav .logo,nav .burger{display:inline-flex;align-items:center;min-height:44px}
+nav .menu{align-items:stretch;gap:0;padding:.5rem 4% 1rem;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}
+nav .menu a{display:flex;align-items:center;min-height:48px;flex-shrink:0}
+nav .menu .btn{justify-content:center}
 footer a{display:inline-flex;align-items:center;min-height:44px}}
 @media(max-width:600px){h1{font-size:clamp(1.75rem,8.4vw,2.4rem)}.lead{font-size:1.1rem}.btn{display:block;text-align:center}
 .list{margin:2rem 0;gap:1.2rem}section{padding:3.5rem 0}.two.rev{margin-top:3rem}}
+/* Langues, contacts, localisation */
+nav .logo{margin-inline-end:auto}
+nav .lang{display:flex;flex:none;gap:2px;padding:2px;border:1px solid #fff6;border-radius:99px;background:#162B4399}
+.lang button{min-width:42px;height:42px;border:0;border-radius:99px;background:none;color:#fff;font:600 .9rem var(--t);cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--nuit)}
+svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.5rem;margin:2.5rem 0 1.5rem}
+.contacts article{background:var(--fond);border-top:4px solid var(--bleu);border-radius:8px;padding:clamp(1.2rem,3vw,2rem)}
+.contacts article+article{border-color:var(--terre)}
+.contacts a{display:flex;align-items:center;gap:.8rem;min-height:48px;color:var(--nuit);font-weight:600;overflow-wrap:anywhere}
+.place{display:grid;grid-template-columns:2fr 3fr;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px #162B4326;background:var(--gris)}
+.info{background:var(--nuit);color:#fff;padding:clamp(1.5rem,4vw,3rem)}.info span{opacity:.75}
+.info .btn{margin-inline-end:.4rem}
+.place iframe{width:100%;height:100%;min-height:440px;border:0}
+html[dir=rtl]{--t:Tajawal,system-ui,sans-serif}
+[dir=rtl] body{font-family:var(--t);font-size:1.15rem;line-height:1.85}
+[dir=rtl] :is(h1,h2,h3,.q,.logo,figcaption.w){line-height:1.45}
+@media(max-width:760px){.place{grid-template-columns:1fr}.place iframe{height:340px;min-height:0}}
+@media(max-width:400px){nav{gap:.5rem}nav .logo{font-size:.75rem}.lang button{min-width:36px}nav .burger{padding:.5rem .6rem}}
+@media(min-width:1241px){nav{padding-inline:3%}nav .logo{max-width:13rem;line-height:1.2}nav .menu{gap:.9rem;white-space:nowrap}nav .menu a{font-size:.86rem}nav .menu .btn{padding:.6rem 1rem}}
+nav .lang{direction:ltr}
+#localisation{padding-top:0}
